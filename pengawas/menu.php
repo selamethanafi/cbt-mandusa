@@ -103,6 +103,7 @@ Unduh Peserta Ruang ini</a></p><p><a class="btn btn-primary" href="unduh_tes.php
 <p><a class="btn btn-primary" href="siswa.php">Daftar Peserta Ruang ini</a></p>
 <p><a class="btn btn-primary" href="daftar_peserta.php">Daftar Peserta</a></p>
 <p><a class="btn btn-primary" href="update_jadwal.php"  onclick="return confirm('Yakin memutahirkan data cbt dari server pusat?')">Update Data CBT</a></p>
+<p><a class="btn btn-primary" href="tagihan.php">Daftar Tagihan</a></p>
 <p><a class="btn btn-primary" href="pengaturan.php">Pengaturan</a></p>
 </td>
     <td>

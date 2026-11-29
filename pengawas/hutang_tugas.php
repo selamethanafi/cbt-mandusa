@@ -24,7 +24,7 @@ else
 }
 if(isset($_GET['ruang']))
 {
-$ruange = $_GET['ruang'];
+	$ruange = $_GET['ruang'];
 }
 else
 {
@@ -32,6 +32,7 @@ else
 }
 if(empty($ruange))
 {
+	$ruang = 'ini';
 	$qs = $db->query("SELECT * FROM `siswa` limit $ke,1");
 }
 else
@@ -80,7 +81,6 @@ while($ds = mysqli_fetch_assoc($qs))
 	// PANGGIL ENDPOINT JSON
 	// =====================================================
 	$url = $sianis.'/cbt/siswatugasbelum/'.urlencode($nis);
-//	echo $url;
 	$ch = curl_init($url);
 	curl_setopt_array($ch, [
 	    CURLOPT_RETURNTRANSFER => true,
@@ -153,7 +153,7 @@ while($ds = mysqli_fetch_assoc($qs))
 
 	?>
 		<script>setTimeout(function () {
-		 window.location.href= 'hutang_tugas.php?ruang=<?php echo $ruang;?>&ke=<?php echo $ke;?>';
+		 window.location.href= 'hutang_tugas.php?ruang=<?php echo $ruange;?>&ke=<?php echo $ke;?>';
 			},<?php echo $waktu;?>);
 			</script>
 		<?php

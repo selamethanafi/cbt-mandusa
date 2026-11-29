@@ -29,6 +29,15 @@ $stmt = $db->prepare(
 $stmt->bind_param('ii', $id_siswa,$hasil);
 $stmt->execute();
 $result = $stmt->get_result();
+$ttes = $db->prepare(
+    "SELECT *
+     FROM `siswa_absen`
+     WHERE `nis` = ? and `tes_id` = '0'"
+);
+
+$ttes->bind_param('i', $id_siswa);
+$ttes->execute();
+$rtes = $ttes->get_result();
 if(!$u) exit('Ujian tidak ditemukan');
 
 if($_SERVER['REQUEST_METHOD']=='POST'){
@@ -59,7 +68,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
 <h4>Nama Tes <?= $u['nama_soal'] ?></h4>
 <h4>Kode Tes <?= $u['kode_soal'] ?></h4>
 <?php
- if ($result->num_rows > 0) {
+ if (($result->num_rows > 0) or ($rtes->num_rows > 0)){
 
         echo '<div">';
         echo '<h1>Soal tidak tersedia, karena ada tugas / tes yang belum dikerjakan.</h1>';

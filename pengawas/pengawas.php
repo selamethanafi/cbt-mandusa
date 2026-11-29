@@ -35,6 +35,7 @@ Ruang: <strong><?= htmlspecialchars($ruang) ?></strong>
 <tr>
     <td>
 <p><a class="btn btn-primary" href="siswa.php">Daftar Peserta</a></p>
+<p><a class="btn btn-primary" href="tagihan.php">Daftar Tagihan</a></p>
 </td>
     <td>
        	<p><a class="btn btn-primary" href="soal_hari_ini.php">Daftar Tes Hari Ini</a></p>

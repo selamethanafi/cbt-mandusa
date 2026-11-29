@@ -6,7 +6,7 @@ $semester = cari_semester();
 $ajaran = cari_thnajaran();
 $peran = $_SESSION['role'];
 $getnopes = $_GET['nopes'] ?? '';
-$pw = '';
+$aksi = '';
 if($peran == 'panitia')
 {
 	$aksi = 'pw';
@@ -101,12 +101,17 @@ while($r = $q->fetch_assoc())
     		echo '<td><a class="btn btn-primary" href="hasil_siswa.php?id='.$r['id_siswa'].'">Lihat Hasil</a></td>';
     		echo '<td class="text-start">';
 		echo $r['nis'].'/'.$r['page_url'];
+		$nis = $r['id_siswa'];
     		if($r['nis'] == 0)
     		{?>
     		<a class="btn btn-primary" href="ikutkansusulan.php?id_siswa=<?= $r['id_siswa'];?>">SUSULAN</a>
     		<?php
     		}
-    		    		echo '<a class="btn btn-danger" href="siswa_tertunda.php?id_siswa='.$r['id_siswa'].'"> HAPUS TUGAS/TES</a>';
+    		$ttgs  = $db->query("select * from `siswa_absen` where `nis` = '$nis'");
+		if(mysqli_num_rows($ttgs) > 0)
+		{
+	    		echo '<a class="btn btn-danger" href="siswa_tertunda.php?id_siswa='.$r['id_siswa'].'"> HAPUS TUGAS/TES</a>';
+	    	}
     		echo '</td><td>';
     		?>
     		<a href="generate_qrcode.php?nopes=<?= urlencode($r['username']) ?>&kode=<?= urlencode($r['password']) ?>"

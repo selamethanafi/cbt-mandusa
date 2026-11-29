@@ -13,7 +13,7 @@ else
 // ----------------------
 // Ambil Total Peserta
 // ----------------------
-$url = $sianis.'/cbtzya/jml_peserta/'.$key.'/'.$ruang;
+$url = $sianis.'/cbt/jml_peserta/'.$key.'/'.$ruang;
 $json = via_curl($url);
 $total = 0;
 
@@ -41,7 +41,7 @@ $total = $dm['cacah'];
 if($id <= $total)
 {
 
-$url = $sianis.'/cbtzya/peserta/'.$key.'/'.$id.'/'.$ruang;
+$url = $sianis.'/cbt/peserta/'.$key.'/'.$id.'/'.$ruang;
 $json = via_curl($url);
 $pesan = "[Data tidak ditemukan]";
 
@@ -95,11 +95,12 @@ $progress = ($total > 0) ? round(($id / $total) * 100) : 0;
 </div>
 <?php
 $id++;
+echo 'id ='.$id;
 						$lanjut = 'sinkron_peserta_per_ruang.php?id='.$id;
 							?>
 							<script>setTimeout(function () {
 						   window.location.href= '<?php echo $lanjut;?>';
-							},10);
+							},1000);
 							</script>
 							<?php
 }

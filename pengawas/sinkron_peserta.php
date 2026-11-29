@@ -128,7 +128,7 @@ else
 <script>
 // Auto redirect setelah 2 detik
 setTimeout(function(){
-    window.location.href = 'siswa.php';
+    window.location.href = 'hutang_tugas.php';
 }, 2000);
 </script>
 <?php
