@@ -8,8 +8,10 @@ if (!isset($_GET['jam']))
     exit;
 }
 $jam = $_GET['jam'];
+$tgl = $_GET['tgl'];
 $aksi = 'aktif';
-$tanggal = date("Y-m-d").' '.$jam;
+//$tanggal = date("Y-m-d").' '.$jam;
+$tanggal = $tgl.' '.$jam;
 // Untuk aksi AKTIF
  $kode = strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 6));
  $status = 'Aktif';
@@ -31,5 +33,5 @@ while($dataKode = mysqli_fetch_assoc($sqlKode))
        $updateStatus = mysqli_query($db, "UPDATE ujian_aktif SET status = 'Aktif', token = '$kode' WHERE id_ujian = '$id_ujian'");
 	}
 }
-header('Location: soal_hari_ini.php?tgl='.date("Y-m-d").'&jam='.$jam);
+header('Location: soal_hari_ini.php?tgl='.$tgl.'&jam='.$jam);
 exit;
