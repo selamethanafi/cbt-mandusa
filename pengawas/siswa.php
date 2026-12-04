@@ -74,6 +74,7 @@ $q = $db->query($query);
     if($aksi == 'pw')
     {
     	echo '<th>Ubah Password</th>';
+    		echo '<th>Ambil Riwayat</th>';
     }
     else
     {
@@ -123,6 +124,8 @@ while($r = $q->fetch_assoc())
 	    	echo '</td>';
  ?>
  <td><a class="btn btn-primary" href="sinkron_siswa.php?id=<?= $r['id_siswa'];?>">Sinkron</a></td>
+		
+		    <td><a class="btn btn-primary" href="sinkron_riwayat_nilai.php?id=<?= $r['id_siswa'];?>">Ambil</a></td>
 		<td>
     <a class="btn btn-primary" href="siswa.php?nopes=<?php echo $r['username'];?>" onclick="return confirm('Yakin mengeluarkan siswa ini dari ruang ini?')">Keluarkan</a> </td>
 		<?php
