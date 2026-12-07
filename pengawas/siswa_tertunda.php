@@ -53,7 +53,7 @@ if (!$siswa) {
     exit;
 }
 
-
+$kelas = $siswa['kelas'] ?? '';
 // ======================================================
 // AMBIL DAFTAR UJIAN SUSULAN
 // ======================================================
@@ -140,7 +140,85 @@ $result = $stmt->get_result();
 <body>
 
 <div class="box-susulan">
+<?php
+// ID siswa CBT sekaligus NIS di SIMAMAD
+$nis = $id_siswa;
 
+// URL SIMAMAD
+$base_url = 'https://simamad.man2semarang.sch.id';
+
+// ==========================================
+// AMBIL DAFTAR UJIAN
+// ==========================================
+
+$url_tes = $base_url . '/cbt/siswaAbsenTes/' . rawurlencode($nis);
+
+$ch = curl_init($url_tes);
+
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 30
+]);
+
+$response_tes = curl_exec($ch);
+$error_tes = curl_error($ch);
+$http_tes = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+curl_close($ch);
+
+if ($error_tes) {
+    die('Gagal mengambil data ujian: ' . $error_tes);
+}
+
+if ($http_tes != 200) {
+    die('API ujian memberikan HTTP ' . $http_tes);
+}
+
+$hasil_tes = json_decode($response_tes, true);
+
+if (!is_array($hasil_tes) || ($hasil_tes['status'] ?? false) !== true) {
+    die('Gagal mengambil daftar ujian dari SIMAMAD.');
+}
+
+$absen_tes = $hasil_tes['data'] ?? [];
+
+
+// ==========================================
+// AMBIL DAFTAR TUGAS BELUM DIKERJAKAN
+// ==========================================
+
+$url_tugas = $base_url . '/cbt/siswatugasbelum/' . rawurlencode($nis);
+
+$ch = curl_init($url_tugas);
+
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 30
+]);
+
+$response_tugas = curl_exec($ch);
+$error_tugas = curl_error($ch);
+$http_tugas = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+curl_close($ch);
+
+if ($error_tugas) {
+    die('Gagal mengambil data tugas: ' . $error_tugas);
+}
+
+if ($http_tugas != 200) {
+    die('API tugas memberikan HTTP ' . $http_tugas);
+}
+
+$hasil_tugas = json_decode($response_tugas, true);
+
+if (!is_array($hasil_tugas) || ($hasil_tugas['status'] ?? false) !== true) {
+    die('Gagal mengambil daftar tugas dari SIMAMAD.');
+}
+
+$tugas_belum = $hasil_tugas['data'] ?? [];
+
+?>
     <h2>Daftar Tes / Tugas Tertunda</h2>
 <p><a class="btn btn-primary" href="menu.php">Menu</a></p>
 
@@ -165,8 +243,25 @@ $result = $stmt->get_result();
         <?php echo htmlspecialchars($siswa['kelas']); ?>
 
     </div>
+    <?php
+$nomor = 1;
+	echo 'Tes<br />';
+foreach ($absen_tes as $dtes) {
+    echo $nomor . '. '
+        . htmlspecialchars($dtes['nis']) . ' '
+        . htmlspecialchars($dtes['tes_id']) . '<br />';
 
+    $nomor++;
+}
+	echo 'Tugas <br />';
+foreach ($tugas_belum as $dtgs) {
+    echo $nomor . '. '
+        . htmlspecialchars($dtgs['nis']) . ' '
+        . htmlspecialchars($dtgs['id_mapel']) . '<br />';
 
+    $nomor++;
+}
+?>
     <!-- ============================================= -->
     <!-- DAFTAR UJIAN -->
     <!-- ============================================= -->
